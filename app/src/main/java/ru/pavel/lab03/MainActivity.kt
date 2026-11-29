@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -17,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -117,7 +119,11 @@ fun ProductCard() {
 @Composable
 private fun ProductImage(modifier: Modifier = Modifier) {
     Box(modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
-        Text("Фото товара", color = MaterialTheme.colorScheme.onSecondaryContainer)
+        Image(
+            painter = painterResource(R.drawable.ic_backpack),
+            contentDescription = "Изображение городского рюкзака",
+            modifier = Modifier.fillMaxSize().padding(24.dp)
+        )
     }
 }
 
