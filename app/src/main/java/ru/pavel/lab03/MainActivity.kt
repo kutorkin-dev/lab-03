@@ -71,8 +71,10 @@ fun ProfileScreen() {
                     Spacer(Modifier.weight(1f))
                     Metric("Подписки", "94")
                 }
-                Button(onClick = {}, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { Text("Подписаться") }
-                OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { Text("Сообщение") }
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Подписаться") }
+                    OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Сообщение") }
+                }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Home, "Главная")
                     Icon(Icons.Default.ChatBubbleOutline, "Сообщения")
