@@ -96,18 +96,38 @@ fun ProfileScreen() {
 
 @Composable
 fun ProductCard() {
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(112.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
-                Text("Фото товара", color = MaterialTheme.colorScheme.onSecondaryContainer)
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Рюкзак городской", fontWeight = FontWeight.SemiBold)
-                Text("Удобный рюкзак для учёбы и поездок", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                Text("2 490 ₽", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Button(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Купить") }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val wide = maxWidth > 600.dp
+        Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+            if (wide) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    ProductImage(Modifier.size(200.dp))
+                    ProductDetails(Modifier.weight(1f))
+                }
+            } else {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ProductImage(Modifier.fillMaxWidth().height(180.dp))
+                    ProductDetails(Modifier.fillMaxWidth())
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun ProductImage(modifier: Modifier = Modifier) {
+    Box(modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
+        Text("Фото товара", color = MaterialTheme.colorScheme.onSecondaryContainer)
+    }
+}
+
+@Composable
+private fun ProductDetails(modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Рюкзак городской", fontWeight = FontWeight.SemiBold)
+        Text("Удобный рюкзак для учёбы и поездок", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text("2 490 ₽", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Купить") }
     }
 }
 
